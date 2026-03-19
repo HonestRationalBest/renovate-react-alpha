@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import axios from 'axios'
 import dayjs from 'dayjs'
+import { makeBadge } from 'renovate-shared-utils'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import heroImg from './assets/hero.png'
@@ -10,6 +11,7 @@ function App() {
   const [count, setCount] = useState(0)
   const today = dayjs().format('YYYY-MM-DD')
   const axiosVersion = axios.VERSION
+  const sharedBadge = makeBadge('alpha')
 
   return (
     <>
@@ -25,6 +27,7 @@ function App() {
             Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
           </p>
           <p>Alpha app: axios {axiosVersion} | generated {today}</p>
+          <p>{sharedBadge}</p>
         </div>
         <button
           className="counter"
